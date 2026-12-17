@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>طابور · تمارين الطابور الصباحي على الإيقاع</title>
+    <meta name="description" content="اختر تمارين الطابور الصباحي، اضبط الإيقاع، واعرضها على شاشة المدرسة. مجسّم ثلاثي الأبعاد يؤدي الحركة مع كل «تيك» والطلاب يقلّدونه." />
+    <meta name="theme-color" content="#1E4D3B" />
+    <meta property="og:title" content="طابور · تمارين الطابور الصباحي على الإيقاع" />
+    <meta property="og:description" content="مجسّم ثلاثي الأبعاد يؤدي التمارين على إيقاع «تيك تيك» — للطابور الصباحي في المدارس." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="طابور">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#E9B98C" stroke="#132E22" stroke-width="3.5"/><path d="M10 31c2-14 12-20 22-20s20 6 22 20z" fill="#1E4D3B" stroke="#132E22" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 27c8-1 18 0 26 4" fill="none" stroke="#132E22" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="38" r="3" fill="#132E22"/><circle cx="40" cy="38" r="3" fill="#132E22"/><path d="M25 46c4 4 10 4 14 0" fill="none" stroke="#132E22" stroke-width="3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><b>طابور</b><small>تمارين الطابور الصباحي</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#presets">المجموعات الجاهزة</a>
+        <a href="#builder">صمّم مجموعتك</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" data-start="morning">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        ابدأ الآن
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-text reveal">
+          <span class="pill"><i class="dot"></i> مجسّم ثلاثي الأبعاد يتحرّك على الإيقاع</span>
+          <h1>طابورك الصباحي <span class="hl">يتحرّك</span><br />مع كل «تيك»</h1>
+          <p>اختر التمارين، اضبط سرعة الإيقاع، واعرضها على شاشة المدرسة. البطل الكرتوني يؤدّي الحركة مع كل عدّة والطلاب يقلّدونه بسهولة.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-start="morning">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+              ابدأ تمرين اليوم
+            </button>
+            <a class="btn btn-ghost btn-lg" href="#builder">صمّم مجموعتك</a>
+          </div>
+          <ul class="chips">
+            <li><b id="exCount">١٤</b> تمريناً</li>
+            <li>٤ أنواع إيقاع</li>
+            <li>وضع الشاشة الكاملة</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage card reveal">
+          <div class="stage-slot" id="heroSlot">
+            <div class="stage-loading"><span></span><span></span><span></span></div>
+          </div>
+          <div class="stage-label">
+            <button class="round-btn" id="heroPrev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
+            <div class="stage-name"><small>معاينة</small><b id="heroName">قفز الجاك</b></div>
+            <button class="round-btn" id="heroNext" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
+          </div>
+          <div class="stage-hint">اسحب لتدوير المجسّم</div>
+          <div class="sticker">تيك<br />تيك!</div>
+        </div>
+      </section>
+
+      <section class="steps reveal">
+        <div class="step"><span class="step-n">١</span><div><b>اختر التمارين</b><p>من مكتبة فيها ١٤ حركة مناسبة للطلاب</p></div></div>
+        <div class="step"><span class="step-n">٢</span><div><b>اضبط الإيقاع</b><p>هادئ أو متوسط أو حماسي، بصوت تيك أو طبل</p></div></div>
+        <div class="step"><span class="step-n">٣</span><div><b>اعرض وتحرّكوا</b><p>شاشة كاملة للعرض على البروجكتر</p></div></div>
+      </section>
+
+      <section class="section" id="presets">
+        <div class="section-head reveal">
+          <h2>مجموعات <span class="squiggle">جاهزة</span></h2>
+          <p>ابدأ بضغطة واحدة، أو خصّص المجموعة كما تحب.</p>
+        </div>
+        <div class="presets" id="presetGrid"></div>
+      </section>
+
+      <section class="section" id="builder">
+        <div class="section-head reveal">
+          <h2>صمّم <span class="squiggle">مجموعتك</span></h2>
+          <p>اضغط على أي تمرين لمعاينته، ثم أضفه إلى مجموعتك ورتّبها.</p>
+        </div>
+        <div class="builder">
+          <div class="library">
+            <div class="filters" id="filters" role="tablist"></div>
+            <div class="ex-grid" id="exGrid"></div>
+          </div>
+
+          <aside class="panel">
+            <div class="card mini-stage">
+              <div class="stage-slot" id="builderSlot"></div>
+              <div class="mini-label"><small>معاينة</small><b id="builderName">قفز الجاك</b></div>
+            </div>
+
+            <div class="card routine-card">
+              <div class="card-head">
+                <h3>مجموعتك</h3>
+                <span class="dur" id="routineDur">—</span>
+              </div>
+              <ol class="routine" id="routine"></ol>
+              <div class="empty" id="routineEmpty">
+                <svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" rx="10" fill="#F1E4C8" stroke="#143628" stroke-width="3"/><path d="M22 30h20M22 40h12" stroke="#143628" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="16" r="9" fill="#E8A93D" stroke="#143628" stroke-width="3"/><path d="M50 12v8M46 16h8" stroke="#143628" stroke-width="3" stroke-linecap="round"/></svg>
+                <p>أضف تمارين من المكتبة لتظهر هنا</p>
+              </div>
+              <div class="routine-actions">
+                <button class="btn btn-primary btn-block" id="startRoutine" disabled>
+                  <svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                  ابدأ المجموعة
+                </button>
+                <div class="row">
+                  <button class="btn btn-ghost btn-sm" id="shareRoutine">نسخ رابط المجموعة</button>
+                  <button class="btn btn-ghost btn-sm" id="clearRoutine">مسح</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card settings">
+              <div class="card-head"><h3>الإعدادات</h3></div>
+              <div class="field">
+                <div class="field-top"><label for="bpm">سرعة الإيقاع</label><output id="bpmOut">١٠٠ عدّة/دقيقة</output></div>
+                <input type="range" id="bpm" min="60" max="150" step="2" value="100" />
+                <div class="seg" id="bpmChips"></div>
+              </div>
+              <div class="field">
+                <div class="field-top"><label>صوت الإيقاع</label><button class="link-btn" id="testSound">▶ جرّب الصوت</button></div>
+                <div class="seg" id="soundChips"></div>
+              </div>
+              <div class="field">
+                <div class="field-top"><label>استراحة بين التمارين</label></div>
+                <div class="seg" id="restChips"></div>
+              </div>
+              <div class="field toggle-field">
+                <label for="voice">تعليق صوتي بأسماء التمارين<small id="voiceHint"></small></label>
+                <button class="switch" id="voice" role="switch" aria-checked="false"><i></i></button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-in">
+        <span class="brand-text"><b>طابور</b><small>صحة وحركة كل صباح</small></span>
+        <p>يعمل على أي متصفح — جهّزه على جهاز العرض وشغّل الصوت على السماعات.</p>
+      </div>
+    </footer>
+
+    <!-- مشغّل التمارين -->
+    <div class="player" id="player" aria-hidden="true">
+      <div class="player-stage" id="playerSlot"></div>
+      <div class="hud-top">
+        <button class="icon-btn" id="pClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="seg-bar" id="segBar"></div>
+        <div class="time" id="pTime">٠٠:٠٠</div>
+      </div>
+      <div class="hud-info" id="hudInfo">
+        <div class="ex-index" id="pIndex"></div>
+        <h2 id="pName"></h2>
+        <p class="ex-desc" id="pDesc"></p>
+        <div class="reps"><b id="pRep">١</b><span>/ <i id="pReps">١٢</i></span><em>تكرار</em></div>
+      </div>
+      <div class="beats" id="beats"><i><span>١</span></i><i><span>٢</span></i><i><span>٣</span></i><i><span>٤</span></i></div>
+      <div class="hud-next" id="pNext"><img alt="" /><div><small>التالي</small><b></b></div></div>
+      <div class="countin" id="countin"><span></span></div>
+      <div class="rest" id="rest">
+        <div class="rest-card">
+          <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="restRing"/></svg>
+          <div class="rest-in"><small>استراحة</small><b id="restSec">١٠</b></div>
+          <div class="rest-next"><img id="restImg" alt="" /><div><small>استعدوا لـ</small><b id="restName"></b></div></div>
+        </div>
+      </div>
+      <div class="done" id="done">
+        <div class="done-card">
+          <div class="medal">
+            <svg viewBox="0 0 96 96"><path d="M30 6h14l8 26H38zM52 6h14l-8 26H44z" fill="#2F7A56" stroke="#132E22" stroke-width="3.5" stroke-linejoin="round"/><circle cx="48" cy="58" r="28" fill="#E8A93D" stroke="#132E22" stroke-width="4"/><circle cx="48" cy="58" r="18" fill="#F3E7D0" stroke="#132E22" stroke-width="3"/><path d="M48 46l3.6 7.4 8 1.1-5.8 5.6 1.4 8L48 64.3l-7.2 3.8 1.4-8-5.8-5.6 8-1.1z" fill="#1E4D3B"/></svg>
+          </div>
+          <h2>أحسنتم يا أبطال!</h2>
+          <p>نشاط رائع لبداية يوم دراسي مميّز</p>
+          <div class="stats">
+            <div><b id="sTime">—</b><small>مدة التمرين</small></div>
+            <div><b id="sEx">—</b><small>تمارين</small></div>
+            <div><b id="sReps">—</b><small>تكرار</small></div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" id="again">أعِد المجموعة</button>
+            <button class="btn btn-ghost" id="back">رجوع</button>
+          </div>
+        </div>
+      </div>
+      <div class="dock" id="dock">
+        <div class="dock-group bpm-ctl">
+          <button class="icon-btn" id="bpmDown" aria-label="أبطأ"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <div class="bpm-val"><b id="pBpm">١٠٠</b><small>عدّة/د</small></div>
+          <button class="icon-btn" id="bpmUp" aria-label="أسرع"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div>
+        <div class="dock-group main-ctl">
+          <button class="icon-btn" id="pPrev" aria-label="التمرين السابق"><svg viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6z" fill="currentColor"/></svg></button>
+          <button class="play-btn" id="pPlay" aria-label="إيقاف مؤقت">
+            <svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn" id="pNextBtn" aria-label="التمرين التالي"><svg viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6z" fill="currentColor"/></svg></button>
+        </div>
+        <div class="dock-group">
+          <button class="icon-btn" id="pMute" aria-label="كتم الصوت">
+            <svg class="i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>
+            <svg class="i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+          <button class="icon-btn" id="pFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <div class="paused-badge" id="pausedBadge">متوقف مؤقتاً — اضغط مسافة للمتابعة</div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
